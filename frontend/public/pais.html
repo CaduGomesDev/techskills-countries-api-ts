@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalhe do país</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- sem favicon: data:, evita o request 404 de /favicon.ico -->
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="topo__interno">
+        <a class="voltar" href="./index.html">← Voltar para a lista</a>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <p class="status" id="status" role="status" aria-live="polite" data-tone="info">
+        Carregando...
+      </p>
+
+      <article class="detalhe" id="pais" hidden>
+        <img class="detalhe__bandeira" id="bandeira" alt="" />
+
+        <div class="detalhe__texto">
+          <h1 class="detalhe__nome" id="nome"></h1>
+          <p class="detalhe__oficial" id="nome-oficial"></p>
+
+          <dl class="detalhe__fatos" id="fatos"></dl>
+
+          <h2 class="detalhe__subtitulo">Faz fronteira com</h2>
+          <div class="chips" id="fronteiras"></div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="rodape">
+      Dados: <a href="https://restcountries.com/" rel="noreferrer">REST Countries</a>
+    </footer>
+
+    <script type="module" src="./js/detalhe.js"></script>
+  </body>
+</html>

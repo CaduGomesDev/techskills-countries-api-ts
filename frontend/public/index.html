@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pesquisa de Países</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <!-- sem favicon: data:, evita o request 404 de /favicon.ico -->
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="topo">
+      <div class="topo__interno">
+        <h1 class="topo__titulo">Pesquisa de Países</h1>
+        <p class="topo__sub">
+          Consulta à REST Countries com TypeScript — busca por nome e filtro por região.
+        </p>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <form class="filtros" id="filtros" role="search" autocomplete="off">
+        <div class="campo campo--cresce">
+          <label for="busca">Pesquisar</label>
+          <input
+            type="search"
+            id="busca"
+            name="busca"
+            placeholder="Nome do país ou capital..."
+            aria-describedby="status"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="regiao">Região</label>
+          <select id="regiao" name="regiao">
+            <option value="all">Todas as regiões</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="ordem">Ordenar por</label>
+          <select id="ordem" name="ordem">
+            <option value="name:asc">Nome (A–Z)</option>
+            <option value="name:desc">Nome (Z–A)</option>
+            <option value="population:desc">População (maior)</option>
+            <option value="population:asc">População (menor)</option>
+            <option value="area:desc">Área (maior)</option>
+            <option value="area:asc">Área (menor)</option>
+          </select>
+        </div>
+
+        <button type="button" id="limpar" class="botao">Limpar</button>
+      </form>
+
+      <p class="status" id="status" role="status" aria-live="polite" data-tone="info">
+        Carregando países...
+      </p>
+
+      <section class="grid" id="grid" aria-label="Lista de países" aria-busy="true"></section>
+    </main>
+
+    <footer class="rodape">
+      Dados: <a href="https://restcountries.com/" rel="noreferrer">REST Countries</a> ·
+      bandeiras por <a href="https://flagcdn.com/" rel="noreferrer">flagcdn</a>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

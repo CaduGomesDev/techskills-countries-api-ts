@@ -1,0 +1,24 @@
+{
+  "name": "paises-typescript",
+  "version": "1.0.0",
+  "description": "Aplicacao web de consulta de paises — TypeScript, Express e REST Countries",
+  "scripts": {
+    "start": "npm run build && node backend/server.ts",
+    "build": "tsc -p frontend",
+    "dev": "npm run build && node --watch backend/server.ts",
+    "dataset": "node scripts/gerar-dataset.ts",
+    "typecheck": "tsc -p . --noEmit && tsc -p frontend --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.2.0",
+    "typescript": "^7.0.2"
+  }
+}
